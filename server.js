@@ -1,36 +1,31 @@
-// var fs=require('fs')
-// var os=require('os')
-const notes=require('./notes.js')
+import mongoose from 'mongoose';
 
-var _= require('lodash')
+async function connectDB() {
+    try {
+        await mongoose.connect('mongodb://127.0.0.1:27017/nodeTutorial');
+        console.log('MongoDB Connected Successfully!');
 
-// function add(a,b){
-//     return a+b
-// }
+        const studentSchema = new mongoose.Schema({
+            name: String,
+            age: Number,
+            course: String
+        });
 
-// const add = (a,b) => {return a+b }
+        const Student = mongoose.model('Student', studentSchema);
 
-// console.log(add(10,430))
-// console.log("Hello MERN Stack!");
+        const student = await Student.create({
+            name: 'Jafar',
+            age: 22,
+            course: 'BS Computer Science'
+        });
 
-// const add = (a,b,callback) => {
-//     const result=a+b
-//     console.log("result:",result)
-//     callback()
-// }
+        console.log('Student Saved:', student);
 
-// add(12,13,() => console.log("add completed") )
+    } catch (error) {
+        console.log(error);
+    } finally {
+        await mongoose.disconnect();
+    }
+}
 
-// const user=os.userInfo()
-// console.log(user)
-// console.log(user.username)
-
-// const user=os.userInfo()
-// fs.appendFile('greeting.txt','Hi' + user.userInfo,() => {console.log("callback")})
-
-const age=notes.age
-notes.add(12,notes.age)
-
-const data=["person","person",1,2,2,1,"2","1","1"]
-const filter=_.uniq(data)
-console.log(filter)
+connectDB();
